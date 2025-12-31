@@ -51,15 +51,13 @@ class WaOne
         curl_setopt_array($curl, [
             CURLOPT_URL            => $this->url . '/api/v1/message/send',
             CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_ENCODING       => '',
-            CURLOPT_MAXREDIRS      => 10,
-            CURLOPT_TIMEOUT        => 30, // Set a reasonable timeout
-            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_TIMEOUT        => 60,
             CURLOPT_HTTP_VERSION   => CURL_HTTP_VERSION_1_1,
-            CURLOPT_CUSTOMREQUEST  => 'POST',
-            CURLOPT_POSTFIELDS     => json_encode($request_data), // Convert array to JSON
+            CURLOPT_POST           => true,
+            CURLOPT_POSTFIELDS     => json_encode($request_data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
             CURLOPT_HTTPHEADER     => [
                 'Content-Type: application/json',
+                'Accept: application/json',
                 'Authorization: Bearer ' . $this->token,
             ],
         ]);
