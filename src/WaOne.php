@@ -31,7 +31,7 @@ class WaOne
     {
         $this->url = $url;
         $this->token = $token;
-        $this->sessionKey = $sessionKey
+        $this->sessionKey = $sessionKey;
     }
 
     /**
