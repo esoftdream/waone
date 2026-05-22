@@ -17,15 +17,21 @@ class WaOne
     protected $token;
 
     /**
+     * @var string The SessionKey from WAONE GO
+     */
+    protected $sessionKey;
+
+    /**
      * WaOne constructor.
      *
      * @param string $url   The base URL for the WaOne API.
      * @param string $token The API token for authentication.
      */
-    public function __construct(string $url, string $token)
+    public function __construct(string $url, string $token, string $sessionKey)
     {
         $this->url = $url;
         $this->token = $token;
+        $this->sessionKey = $sessionKey
     }
 
     /**
@@ -41,15 +47,14 @@ class WaOne
     public function send(string $message, string $receiver): string
     {
         $request_data = [
-            'message_content' => [
-                'text' => $message,
-            ],
-            'message_phonenumber' => $receiver,
+            'session_key' => $this->sessionKey,
+            'phone'       => $receiver,
+            'message'     => $message,
         ];
 
         $curl = curl_init();
         curl_setopt_array($curl, [
-            CURLOPT_URL            => $this->url . '/api/v1/message/send',
+            CURLOPT_URL            => $this->url . '/api/message/send',
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_TIMEOUT        => 60,
             CURLOPT_HTTP_VERSION   => CURL_HTTP_VERSION_1_1,
